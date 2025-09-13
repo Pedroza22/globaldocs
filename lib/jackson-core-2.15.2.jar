@@ -1,0 +1,3 @@
+# Este archivo sería el JAR de Jackson Core
+# En un proyecto real, descargarías este JAR desde Maven Central
+# Para simplificar, voy a crear una versión sin dependencias externas
