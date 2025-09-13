@@ -225,6 +225,30 @@ function App() {
     setDocuments(sampleDocs)
   }
 
+  // Verificar conexión al backend al cargar
+  React.useEffect(() => {
+    const checkBackendConnection = async () => {
+      try {
+        const response = await fetch('http://localhost:8080/api/health')
+        if (response.ok) {
+          setBackendConnected(true)
+          console.log('✅ Backend conectado correctamente')
+        } else {
+          setBackendConnected(false)
+          console.log('❌ Backend no disponible')
+        }
+      } catch (error) {
+        setBackendConnected(false)
+        console.log('❌ Backend no disponible:', error.message)
+      }
+    }
+
+    checkBackendConnection()
+    // Verificar cada 10 segundos
+    const interval = setInterval(checkBackendConnection, 10000)
+    return () => clearInterval(interval)
+  }, [])
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-500 to-purple-600 p-4">
       <div className="container mx-auto">
@@ -240,6 +264,12 @@ function App() {
           <p className="text-sm text-blue-200 mt-2">
             Patrón Factory Method - Procesamiento por Lotes
           </p>
+          <div className="flex items-center justify-center gap-2 mt-2">
+            <div className={`w-3 h-3 rounded-full ${backendConnected ? 'bg-green-400' : 'bg-red-400'}`}></div>
+            <span className="text-sm text-blue-200">
+              Backend: {backendConnected ? 'Conectado' : 'Desconectado (Simulación)'}
+            </span>
+          </div>
         </div>
 
         {/* Controls */}
